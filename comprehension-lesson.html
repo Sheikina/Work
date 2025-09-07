@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Comprehension - Audora</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#a16207',
+                        'secondary': '#8b5cf6',
+                        'card': '#fefce8',
+                        'accent': '#8b5cf6',
+                    },
+                    fontFamily: {
+                        'sans': ['DM Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background min-h-screen font-sans">
+    <div class="min-h-screen flex flex-col" role="main" aria-label="Comprehension Lesson: Leo's Adventure">
+        
+        <!-- TTS Control Button -->
+        <button id="ttsButton" 
+                class="fixed bottom-6 right-6 w-16 h-16 bg-primary text-white rounded-full shadow-lg hover:bg-primary/90 transition-all duration-300 animate-pulse-gentle z-50 focus-visible"
+                aria-label="Text to Speech Control">
+            <svg class="w-8 h-8 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+        </button>
+
+        <!-- Header -->
+        <header class="bg-card shadow-sm border-b p-4 animate-fade-in">
+            <div class="flex items-center justify-between max-w-4xl mx-auto">
+                <button class="flex items-center text-primary hover:text-primary/80 transition-colors focus-visible">
+                    <span class="text-2xl mr-2">←</span>
+                    <span class="font-medium">Back to Home</span>
+                </button>
+                <div class="text-center">
+                    <h1 class="font-bold text-primary text-xl">Leo's Adventure</h1>
+                    <p class="text-sm text-muted-foreground">Comprehension • Lesson 3 of 3</p>
+                </div>
+                <div class="w-20"></div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4">
+            <div class="max-w-4xl mx-auto">
+                
+                <!-- Progress -->
+                <div class="mb-8 animate-fade-in" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                    <div class="w-full bg-border rounded-full h-4 mb-4">
+                        <div class="bg-primary h-4 rounded-full transition-all duration-500" style="width: 100%"></div>
+                    </div>
+                    <p class="text-center text-sm text-muted-foreground">Progress: 100% Complete! 🎉</p>
+                </div>
+
+                <!-- Story Summary -->
+                <div class="bg-card rounded-2xl shadow-lg p-8 mb-8 border animate-slide-up">
+                    <div class="text-center mb-6">
+                        <div class="w-24 h-24 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse-gentle">
+                            <span class="text-4xl">📚</span>
+                        </div>
+                        <h2 class="text-2xl font-bold text-foreground mb-4">Story Summary</h2>
+                        <p class="text-lg text-card-foreground leading-relaxed">
+                            "Leo the brave little lion heard a cry for help in the forest. Even though he was small, 
+                            he decided to help. He found a baby bird that had fallen from its nest. Leo carefully 
+                            helped the bird back to safety. The bird's family was so grateful, and Leo learned that 
+                            being brave doesn't mean being big - it means helping others when they need you."
+                        </p>
+                    </div>
+                    
+                    <div class="flex justify-center">
+                        <button class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/90 transition-all duration-300 hover:scale-105 focus-visible"
+                                onclick="readStory()">
+                            <span class="text-xl mr-2">📖</span>
+                            Read Story Aloud
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Comprehension Questions -->
+                <div class="space-y-6 mb-8">
+                    
+                    <!-- Question 1 -->
+                    <div class="bg-accent/10 rounded-2xl p-6 border border-accent/20 animate-slide-up">
+                        <h3 class="text-xl font-bold text-accent mb-4">Question 1</h3>
+                        <p class="text-lg text-accent/80 mb-4">"What did Leo hear in the forest?"</p>
+                        
+                        <div class="space-y-3" role="radiogroup" aria-label="Question 1 answers">
+                            <button class="question-option w-full p-4 bg-background border-2 border-accent/30 rounded-lg hover:border-accent hover:bg-accent/5 transition-all duration-300 text-left focus-visible"
+                                    data-question="1" data-answer="correct" role="radio" aria-checked="false">
+                                <span class="font-medium">A) A cry for help</span>
+                            </button>
+                            <button class="question-option w-full p-4 bg-background border-2 border-accent/30 rounded-lg hover:border-accent hover:bg-accent/5 transition-all duration-300 text-left focus-visible"
+                                    data-question="1" data-answer="wrong" role="radio" aria-checked="false">
+                                <span class="font-medium">B) Music playing</span>
+                            </button>
+                            <button class="question-option w-full p-4 bg-background border-2 border-accent/30 rounded-lg hover:border-accent hover:bg-accent/5 transition-all duration-300 text-left focus-visible"
+                                    data-question="1" data-answer="wrong" role="radio" aria-checked="false">
+                                <span class="font-medium">C) Other lions roaring</span>
+                            </button>
+                        </div>
+                        <div class="feedback mt-4 hidden"></div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="bg-accent/10 rounded-2xl p-6 border border-accent/20 animate-slide-up">
+                        <h3 class="text-xl font-bold text-accent mb-4">Question 2</h3>
+                        <p class="text-lg text-accent/80 mb-4">"Who did Leo find that needed help?"</p>
+                        
+                        <div class="space-y-3" role="radiogroup" aria-label="Question 2 answers">
+                            <button class="question-option w-full p-4 bg-background border-2 border-accent/30 rounded-lg hover:border-accent hover:bg-accent/5 transition-all duration-300 text-left focus-visible"
+                                    data-question="2" data-answer="wrong" role="radio" aria-checked="false">
+                                <span class="font-medium">A) A lost elephant</span>
+                            </button>
+                            <button class="question-option w-full p-4 bg-background border-2 border-accent/30 rounded-lg hover:border-accent hover:bg-accent/5 transition-all duration-300 text-left focus-visible"
+                                    data-question="2" data-answer="correct" role="radio" aria-checked="false">
+                                <span class="font-medium">B) A baby bird</span>
+                            </button>
+                            <button class="question-option w-full p-4 bg-background border-2 border-accent/30 rounded-lg hover:border-accent hover:bg-accent/5 transition-all duration-300 text-left focus-visible"
+                                    data-question="2" data-answer="wrong" role="radio" aria-checked="false">
+                                <span class="font-medium">C) A scared monkey</span>
+                            </button>
+                        </div>
+                        <div class="feedback mt-4 hidden"></div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="bg-accent/10 rounded-2xl p-6 border border-accent/20 animate-slide-up">
+                        <h3 class="text-xl font-bold text-accent mb-4">Question 3</h3>
+                        <p class="text-lg text-accent/80 mb-4">"What did Leo learn about being brave?"</p>
+                        
+                        <div class="space-y-3" role="radiogroup" aria-label="Question 3 answers">
+                            <button class="question-option w-full p-4 bg-background border-2 border-accent/30 rounded-lg hover:border-accent hover:bg-accent/5 transition-all duration-300 text-left focus-visible"
+                                    data-question="3" data-answer="wrong" role="radio" aria-checked="false">
+                                <span class="font-medium">A) You need to be big to be brave</span>
+                            </button>
+                            <button class="question-option w-full p-4 bg-background border-2 border-accent/30 rounded-lg hover:border-accent hover:bg-accent/5 transition-all duration-300 text-left focus-visible"
+                                    data-question="3" data-answer="wrong" role="radio" aria-checked="false">
+                                <span class="font-medium">B) Only lions can be brave</span>
+                            </button>
+                            <button class="question-option w-full p-4 bg-background border-2 border-accent/30 rounded-lg hover:border-accent hover:bg-accent/5 transition-all duration-300 text-left focus-visible"
+                                    data-question="3" data-answer="correct" role="radio" aria-checked="false">
+                                <span class="font-medium">C) Being brave means helping others</span>
+                            </button>
+                        </div>
+                        <div class="feedback mt-4 hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Completion Certificate -->
+                <div id="certificate" class="bg-gradient-to-br from-primary/20 to-secondary/20 rounded-2xl p-8 border-2 border-primary/30 text-center hidden animate-slide-up">
+                    <div class="text-6xl mb-4">🏆</div>
+                    <h2 class="text-3xl font-bold text-primary mb-4">Congratulations!</h2>
+                    <p class="text-xl text-foreground mb-4">You completed Leo's Adventure!</p>
+                    <p class="text-lg text-muted-foreground mb-6">You answered all questions correctly and learned about being brave!</p>
+                    
+                    <div class="flex justify-center space-x-4">
+                        <button class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/90 transition-all duration-300 hover:scale-105 focus-visible">
+                            Next Lesson
+                        </button>
+                        <button class="bg-secondary text-white px-6 py-3 rounded-lg hover:bg-secondary/90 transition-all duration-300 hover:scale-105 focus-visible">
+                            Replay Story
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex justify-center space-x-4" id="navigation">
+                    <button class="bg-muted text-muted-foreground font-bold py-3 px-6 rounded-lg hover:bg-muted/80 transition-all duration-300 hover:scale-105 focus-visible">
+                        Previous
+                    </button>
+                    <button id="finishBtn" class="bg-primary text-primary-foreground font-bold py-3 px-6 rounded-lg hover:bg-primary/90 transition-all duration-300 hover:scale-105 focus-visible">
+                        Finish Lesson
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Voice Commands Footer -->
+        <footer class="bg-card/50 p-4 border-t">
+            <div class="max-w-4xl mx-auto">
+                <p class="text-center text-primary font-medium mb-2">🎤 Voice Commands:</p>
+                <div class="flex flex-wrap justify-center gap-4 text-sm text-primary/80">
+                    <span class="bg-primary/10 px-3 py-1 rounded-full">"Read story"</span>
+                    <span class="bg-primary/10 px-3 py-1 rounded-full">"Answer A/B/C"</span>
+                    <span class="bg-primary/10 px-3 py-1 rounded-full">"Next question"</span>
+                    <span class="bg-primary/10 px-3 py-1 rounded-full">"Finish lesson"</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        let correctAnswers = 0;
+        const totalQuestions = 3;
+
+        function readStory() {
+            const storyText = `
+                Leo the brave little lion heard a cry for help in the forest. Even though he was small, 
+                he decided to help. He found a baby bird that had fallen from its nest. Leo carefully 
+                helped the bird back to safety. The bird's family was so grateful, and Leo learned that 
+                being brave doesn't mean being big - it means helping others when they need you.
+            `;
+            
+            const utterance = new SpeechSynthesisUtterance(storyText);
+            utterance.rate = 0.8;
+            utterance.pitch = 1.1;
+            speechSynthesis.speak(utterance);
+        }
+
+        // Question handling
+        document.querySelectorAll('.question-option').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const questionNum = e.currentTarget.dataset.question;
+                const isCorrect = e.currentTarget.dataset.answer === 'correct';
+                const questionContainer = e.currentTarget.closest('.bg-accent\\/10');
+                const feedback = questionContainer.querySelector('.feedback');
+                
+                // Reset all options in this question
+                questionContainer.querySelectorAll('.question-option').forEach(opt => {
+                    opt.classList.remove('border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50');
+                    opt.setAttribute('aria-checked', 'false');
+                    opt.disabled = true;
+                });
+                
+                if (isCorrect) {
+                    e.currentTarget.classList.add('border-green-500', 'bg-green-50');
+                    e.currentTarget.setAttribute('aria-checked', 'true');
+                    feedback.innerHTML = '<p class="text-green-600 font-bold">🎉 Correct! Well done!</p>';
+                    feedback.classList.remove('hidden');
+                    correctAnswers++;
+                    
+                    // Celebrate with TTS
+                    const celebration = new SpeechSynthesisUtterance("Correct! Well done!");
+                    celebration.rate = 1.2;
+                    celebration.pitch = 1.3;
+                    speechSynthesis.speak(celebration);
+                } else {
+                    e.currentTarget.classList.add('border-red-500', 'bg-red-50');
+                    feedback.innerHTML = '<p class="text-red-600 font-bold">Not quite right. Think about the story again!</p>';
+                    feedback.classList.remove('hidden');
+                    
+                    // Encouragement with TTS
+                    const encouragement = new SpeechSynthesisUtterance("Not quite right. Think about the story again!");
+                    encouragement.rate = 1.0;
+                    encouragement.pitch = 1.2;
+                    speechSynthesis.speak(encouragement);
+                }
+                
+                // Check if all questions are answered
+                setTimeout(() => {
+                    if (document.querySelectorAll('.question-option[disabled]').length === totalQuestions * 3) {
+                        checkCompletion();
+                    }
+                }, 1000);
+            });
+        });
+
+        function checkCompletion() {
+            if (correctAnswers === totalQuestions) {
+                document.getElementById('certificate').classList.remove('hidden');
+                document.getElementById('navigation').classList.add('hidden');
+                
+                // Completion celebration
+                const completionText = "Congratulations! You completed Leo's Adventure! You answered all questions correctly and learned about being brave!";
+                const utterance = new SpeechSynthesisUtterance(completionText);
+                utterance.rate = 1.0;
+                utterance.pitch = 1.2;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Finish lesson button
+        document.getElementById('finishBtn').addEventListener('click', () => {
+            if (correctAnswers < totalQuestions) {
+                const encouragement = new SpeechSynthesisUtterance("Please answer all questions before finishing the lesson.");
+                speechSynthesis.speak(encouragement);
+            } else {
+                checkCompletion();
+            }
+        });
+
+        // TTS for entire page
+        document.getElementById('ttsButton').addEventListener('click', () => {
+            const content = `
+                Leo's Adventure Comprehension Lesson. Lesson 3 of 3. Progress 100% complete!
+                
+                Story Summary: Leo the brave little lion heard a cry for help in the forest. Even though he was small, 
+                he decided to help. He found a baby bird that had fallen from its nest. Leo carefully 
+                helped the bird back to safety. The bird's family was so grateful, and Leo learned that 
+                being brave doesn't mean being big - it means helping others when they need you.
+                
+                Now answer these comprehension questions:
+                Question 1: What did Leo hear in the forest?
+                Question 2: Who did Leo find that needed help?
+                Question 3: What did Leo learn about being brave?
+                
+                Voice commands available: Read story, Answer A B or C, Next question, Finish lesson.
+            `;
+            
+            const utterance = new SpeechSynthesisUtterance(content);
+            utterance.rate = 0.9;
+            utterance.pitch = 1.1;
+            speechSynthesis.speak(utterance);
+        });
+
+        // Voice command recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            
+            recognition.continuous = true;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+            
+            recognition.onresult = (event) => {
+                const command = event.results[event.results.length - 1][0].transcript.toLowerCase().trim();
+                
+                if (command.includes('read story')) {
+                    readStory();
+                } else if (command.includes('answer a')) {
+                    // Find the first unanswered question and select option A
+                    const unansweredQuestion = document.querySelector('.question-option:not([disabled])');
+                    if (unansweredQuestion) {
+                        const questionContainer = unansweredQuestion.closest('.bg-accent\\/10');
+                        const optionA = questionContainer.querySelector('.question-option[data-answer]');
+                        if (optionA) optionA.click();
+                    }
+                } else if (command.includes('answer b')) {
+                    const unansweredQuestion = document.querySelector('.question-option:not([disabled])');
+                    if (unansweredQuestion) {
+                        const questionContainer = unansweredQuestion.closest('.bg-accent\\/10');
+                        const options = questionContainer.querySelectorAll('.question-option[data-answer]');
+                        if (options[1]) options[1].click();
+                    }
+                } else if (command.includes('answer c')) {
+                    const unansweredQuestion = document.querySelector('.question-option:not([disabled])');
+                    if (unansweredQuestion) {
+                        const questionContainer = unansweredQuestion.closest('.bg-accent\\/10');
+                        const options = questionContainer.querySelectorAll('.question-option[data-answer]');
+                        if (options[2]) options[2].click();
+                    }
+                } else if (command.includes('finish lesson')) {
+                    document.getElementById('finishBtn').click();
+                }
+            };
+            
+            recognition.start();
+        }
+
+        // Enhanced accessibility
+        document.addEventListener('DOMContentLoaded', () => {
+            const focusableElements = document.querySelectorAll('button, [tabindex="0"]');
+            focusableElements.forEach(el => {
+                el.addEventListener('focus', () => {
+                    el.classList.add('ring-2', 'ring-primary', 'ring-offset-2');
+                });
+                el.addEventListener('blur', () => {
+                    el.classList.remove('ring-2', 'ring-primary', 'ring-offset-2');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
